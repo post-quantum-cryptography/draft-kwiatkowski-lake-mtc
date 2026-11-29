@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T07:13:52.647162+00:00",
+  "timestamp": "2026-11-29T06:02:26.781299+00:00",
   "repo": "post-quantum-cryptography/draft-kwiatkowski-lake-mtc",
   "labels": [
     {
@@ -65,6 +65,30 @@
       "updatedAt": "2026-11-19T23:41:31Z",
       "closedAt": "2026-11-19T23:41:31Z",
       "comments": []
+    },
+    {
+      "number": 2,
+      "id": "I_kwDOVlHfpc8AAAABjUhxaA",
+      "title": "Email received",
+      "url": "https://github.com/post-quantum-cryptography/draft-kwiatkowski-lake-mtc/issues/2",
+      "state": "OPEN",
+      "author": "kriskwiatkowski",
+      "authorAssociation": "MEMBER",
+      "assignees": [],
+      "labels": [],
+      "body": "```\nHi Kris,\n\nI read draft-kwiatkowski-lake-mtc-00 after your note on pqc@. I'm writing off-list because I'm not on lake@. Feel free to forward this there if it helps.\n\nI liked the decision to amortise the CA and cosigner signatures over a landmark. It's what makes SLH-DSA realistic for a constrained fleet.\n\nTwo small comments:\n\n1. Section 5.2. A MAC under a device key detects a corrupted anchor, but it doesn't stop someone from replaying an older anchor together with its landmark cache, which carries a valid MAC as well. So a device without rollback-resistant storage gets integrity but no freshness against the physical adversary in that same section. One sentence would avoid a misreading, for example: \"the MAC detects corruption but not replay of an earlier anchor; such devices have no rollback protection against this adversary.\"\n\n2. Section 4.1 describes the CBOR encodings in prose. A CDDL for the landmark, the inclusion proof and the update package, plus one worked example, would let independent implementations confirm they produce the same bytes.\n\nIf useful, I'm glad to generate that example independently once the encoding settles: a landmark, an inclusion proof in both forms, and an update package with ML-DSA-65 and SLH-DSA-SHAKE cosignatures. I did the same for draft-durga-pquip-pqc-agentic-delegation, whose -02 now carries those vectors in its Appendix A.\n\nDisclosure: I run FractalAI, a small company in Colombia working with ML-DSA-65. I used AI tools to help with this review, and I checked the points myself against the text.\n\nBest regards,\nJohn Romo\nCEO, FractalAI and KPITAPP\n```",
+      "createdAt": "2026-11-28T12:50:25Z",
+      "updatedAt": "2026-11-28T12:51:15Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "kriskwiatkowski",
+          "authorAssociation": "MEMBER",
+          "body": "This may need addressing:\n\n```\n1. Section 5.2: state that the MAC under the device key detects corruption but not replay. A copied older anchor and cache still verify, so devices without rollback-resistant storage get no rollback protection against the physical adversary.\n\n2. Section 5.2: name the consequence. Since clockless devices bound landmark age only by landmark number (4.3), a rolled-back cache makes the device accept landmark-relative certificates that have already expired.\n\n3. Section 5.2 recovery mode: an attacker can corrupt the anchor to force recovery, then supply an old but genuinely cosigned package, which becomes the new anchor. Either say that recovery offers no rollback protection, or bound which packages are acceptable, for example a minimum landmark number provisioned at manufacture or obtained from the delegated server.\n\n4. Section 5.2: note that on devices without a secure element the same adversary can likely extract the MAC key, so the MAC only protects against accidental corruption.\n\n5. Section 4.1: add CDDL for the inclusion proof (both forms), the landmark and the update package.\n\n6. Add worked examples with hex encodings for the same structures, ideally with ML-DSA-65 and SLH-DSA cosignatures. Decide whether to generate them yourself or accept outside vectors, and if outside, from which implementation.\n\n7. Terminology vs 4.3: make the anchor definition consistent. Terminology says the newest landmark's number, tree size and root hash; 4.3 says the tree size and root of the checkpoint last validated against.\n\n8. Section 4.1: fix the update package sentence (\"...that the new tree size extends the old one, that is each cosigner adds...\").\n\n9. Section 4.3: fix the broken sentence \"The anchor also protects ... (see Section 5.2) for the threat model...\".\n\n10. Section 4 intro: fix \"Solution uses CBOR signed and encoded certificate\".\n\n11. Section 6: state the sign of TBD1 explicitly (positive, non-critical) instead of \"a label, consistent with...\".\n\n12. About This Document: the editor's copy URL is empty (\"can be found at .\").\n\n13. Introduction: add a line saying LAKE was formerly called EDHOC, since the RFC 9528 reference still carries the old title.\n```",
+          "createdAt": "2026-11-28T12:50:44Z",
+          "updatedAt": "2026-11-28T12:50:44Z"
+        }
+      ]
     }
   ],
   "pulls": []
