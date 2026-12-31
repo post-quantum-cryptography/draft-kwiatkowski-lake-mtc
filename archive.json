@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-29T06:14:36.540990+00:00",
+  "timestamp": "2026-12-31T05:22:43.178507+00:00",
   "repo": "post-quantum-cryptography/draft-kwiatkowski-lake-mtc",
   "labels": [
     {
@@ -89,6 +89,22 @@
           "updatedAt": "2026-11-28T12:50:44Z"
         }
       ]
+    },
+    {
+      "number": 3,
+      "id": "I_kwDOVlHfpc8AAAABtnD7tg",
+      "title": "Comments from J. Mattsson",
+      "url": "https://github.com/post-quantum-cryptography/draft-kwiatkowski-lake-mtc/issues/3",
+      "state": "OPEN",
+      "author": "kriskwiatkowski",
+      "authorAssociation": "MEMBER",
+      "assignees": [],
+      "labels": [],
+      "body": "```\n Some quick comments/questions\n\n        * MTC still has much larger overhead than \"credentials by reference\" that LAKE already supports. MTC is an optimization for systems using PKI. I think the next version of the draft should make a broader comparision.\n        * LAKE is a framework of methods where each method has different number of messages and each message has different content and properties. Is this limited to method 0 or more general?\n        * Figure 1 shows a update in message_4. My understanding is that an update caries two signatures. I think the draft would benefit from overhead comparisions.\n        * LAKE negatiations authentication credentials using COSE header parameters. Does it need to be done in EAD? Would it be possible to make a more general solution using COSE header parameters?\n```",
+      "createdAt": "2026-12-29T10:10:11Z",
+      "updatedAt": "2026-12-29T10:10:11Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": []
